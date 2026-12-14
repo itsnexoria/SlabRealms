@@ -1,0 +1,128 @@
+anti-abuse:
+  disabled-worlds: []
+  blocked-gamemodes: [CREATIVE, SPECTATOR]
+
+effects:
+  enabled: true
+  success-sound: "entity.player.levelup"
+  warning-sound: "entity.wither.spawn"
+
+daily:
+  base: 250
+  per-day: 100
+  max-days: 7
+  min-playtime-hours: 1
+  one-per-ip: true
+
+# materials that drop-rate boosts may multiply (never equipment, to avoid duplication)
+drop-boost-items: [ROTTEN_FLESH, BONE, ARROW, STRING, SPIDER_EYE, GUNPOWDER, ENDER_PEARL, BLAZE_ROD, SLIME_BALL, BEEF, PORKCHOP, CHICKEN, MUTTON, LEATHER, FEATHER]
+
+bounty:
+  anonymous-fee-percent: 10
+  head-drop: true
+  minimum: 500
+  tax-percent: 5
+  protect-playtime-hours: 2
+  track-cooldown-seconds: 60
+  expiry-hours: 168
+  # a hunter can't claim on the same victim again within this time
+  repeat-claim-hours: 24
+  # no new bounties on a player for this long after theirs is claimed
+  protection-after-claim-minutes: 30
+  streak:
+    # online minutes a player must survive per streak level
+    minutes: 30
+    max-level: 5
+    # paid by the server per level; keep max-level x percent <= tax-percent to prevent farming
+    percent-per-level: 1
+  # Placeholder returning a player's team; empty result = no team
+  team-placeholder: "%betterTeams_name%"
+
+contracts:
+  minimum-reward: 100
+  tax-percent: 5
+  max-per-player: 5
+  max-amount: 2304
+  expiry-hours: 72
+  max-repeats: 10
+  max-accepted: 3
+
+# Paid by the server; delivered items are removed. Format: MATERIAL:amount:reward
+server-contracts:
+  per-day: 3
+  completions-per-day: 5
+  one-per-ip: true
+  pool:
+    - "WHEAT:256:750"
+    - "IRON_INGOT:64:1000"
+    - "COBBLESTONE:1024:600"
+    - "OAK_LOG:256:700"
+    - "BONE:128:650"
+    - "COOKED_BEEF:128:700"
+
+# Every period the #1 hunter and #1 donor get these commands, then the period resets.
+top-rewards:
+  period-days: 7
+  hunter:
+    - "eco give %player% 10000"
+  donor:
+    - "eco give %player% 10000"
+
+goal-rotation:
+  enabled: true
+  days: 7
+  active: 2
+
+# points: donor score per unit donated. type: MONEY or a Material name.
+# rewards run from console. xp-boost multiplies AuraSkills XP for everyone.
+# Unfinished progress is kept until the goal comes around again.
+goals:
+  treasury:
+    name: "Server Treasury"
+    type: MONEY
+    target: 100000
+    points: 0.01
+    xp-boost: { multiplier: 1.5, minutes: 30 }
+  iron:
+    name: "Iron Drive"
+    type: IRON_INGOT
+    target: 2000
+    points: 1
+    rewards:
+      - "minecraft:give @a minecraft:experience_bottle 32"
+  harvest:
+    name: "Great Harvest"
+    type: WHEAT
+    target: 5000
+    points: 0.5
+    sell-boost: { multiplier: 1.15, minutes: 30 }
+  deepmine:
+    name: "Deep Mine"
+    type: DIAMOND
+    target: 256
+    points: 10
+    xp-boost: { multiplier: 2.0, minutes: 30 }
+  hunt:
+    name: "Monster Hunt"
+    type: MOB_KILL
+    entity: ANY
+    target: 3000
+    points: 1
+    tiers:
+      "25": ["minecraft:give @a minecraft:experience_bottle 8"]
+      "50": ["minecraft:give @a minecraft:experience_bottle 16"]
+      "75": ["minecraft:give @a minecraft:experience_bottle 24"]
+    xp-boost: { multiplier: 1.5, minutes: 30 }
+  fishing:
+    name: "Fishing Frenzy"
+    type: FISH
+    target: 500
+    points: 3
+    rewards: ["minecraft:give @a minecraft:golden_carrot 16"]
+    drop-boost: { multiplier: 1.5, minutes: 30 }
+  playtime:
+    name: "Together Time"
+    type: PLAYTIME
+    target: 3000
+    points: 0.5
+    xp-boost: { multiplier: 1.25, minutes: 60 }

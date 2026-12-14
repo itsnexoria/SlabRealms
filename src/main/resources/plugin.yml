@@ -1,0 +1,24 @@
+name: SlabRealms
+version: 1.5.0
+main: net.slabrealms.SlabRealms
+api-version: '1.21'
+depend: [Vault]
+softdepend: [PlaceholderAPI, BetterTeams, Essentials, AuraSkills, EconomyShopGUI, EconomyShopGUI-Premium, floodgate]
+permissions:
+  slabrealms.admin:
+    default: op
+commands:
+  daily:
+    usage: /daily
+  slabrealms:
+    aliases: [sr]
+    permission: slabrealms.admin
+    usage: /slabrealms <reload|bounty|contract|goal|rotate>
+  bounty:
+    usage: /bounty [add|track|top]
+  contract:
+    aliases: [contracts]
+    usage: /contract [create|kill|build|daily|mine|submit|abandon|cancel|collect|rate|rating|price]
+  goal:
+    aliases: [goals]
+    usage: /goal [donate <id> <amount>|top]
